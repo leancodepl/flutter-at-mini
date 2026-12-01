@@ -11,11 +11,14 @@ class const Week7App({super.key}) extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        Provider(create: (context) => AuthService()),
+        Provider(create: (context) => AuthService(firebaseAuth: .instance)),
         BlocProvider(
           create: (context) => AuthCubit(authService: context.read()),
         ),
-        Provider(create: (context) => UserItemsService()),
+        Provider(
+          create: (context) =>
+              UserItemsService(db: .instance, auth: context.read()),
+        ),
       ],
       child: Scaffold(
         appBar: AppBar(title: const Text('Week 7')),

@@ -8,22 +8,28 @@ enum SignInResult() {
   success,
 }
 
-class AuthService(/* TODO: depend on FirebaseAuth */) {
-  bool get isSignedIn => false;
+class const AuthService({required final FirebaseAuth firebaseAuth}) {
+  bool get isSignedIn => currentUser != null;
 
-  // TODO: implement using auth
-  Stream<bool> get isSignedInStream => const .empty();
+  Stream<bool> get isSignedInStream =>
+      firebaseAuth.userChanges().map((user) => user != null);
 
-  // TODO: implement using auth
-  String get userEmail => throw UnimplementedError();
+  String get userEmail => currentUser!.email!;
 
-  // TODO: implement using auth
-  User? get currentUser => throw UnimplementedError();
+  User? get currentUser => firebaseAuth.currentUser;
 
   Future<SignInResult> signInWithEmail(String email, String password) async {
     try {
-      // TODO: implement using auth
-      throw UnimplementedError();
+      if (isSignedIn) {
+        await firebaseAuth.signOut();
+      }
+
+      await firebaseAuth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      return .success;
     } on FirebaseAuthException catch (e) {
       switch (e.code) {
         case 'invalid-email':
@@ -42,15 +48,20 @@ class AuthService(/* TODO: depend on FirebaseAuth */) {
 
   Future<bool> signUpWithEmail(String email, String password) async {
     try {
-      // TODO: implement using auth
-      throw UnimplementedError();
+      if (isSignedIn) {
+        await firebaseAuth.signOut();
+      }
+
+      await firebaseAuth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      return true;
     } on FirebaseAuthException {
       return false;
     }
   }
 
-  Future<void> signOut() {
-    // TODO: implement using auth
-    throw UnimplementedError();
-  }
+  Future<void> signOut() => firebaseAuth.signOut();
 }
