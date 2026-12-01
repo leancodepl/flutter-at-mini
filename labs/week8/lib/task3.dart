@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
 
 class const Task3Page({super.key}) extends StatefulWidget {
@@ -7,30 +8,48 @@ class const Task3Page({super.key}) extends StatefulWidget {
   State<Task3Page> createState() => _Task3PageState();
 }
 
-class _Task3PageState() extends State<Task3Page> {
-  // TODO: Implement dragging and springing back.
+class _Task3PageState() extends State<Task3Page> with TickerProviderStateMixin {
+  // One controller per axis, so the card keeps its release velocity in both.
+  late final _x = AnimationController.unbounded(vsync: this);
+  late final _y = AnimationController.unbounded(vsync: this);
+  late final _offset = Listenable.merge([_x, _y]);
 
-  Offset _offset = Offset.zero;
-
-  // TODO: Use the spring parameters.
   double _mass = 1;
   double _stiffness = 200;
   double _damping = 15;
 
   void _onPanStart(DragStartDetails details) {
-    // TODO
+    _x.stop();
+    _y.stop();
   }
 
   void _onPanUpdate(DragUpdateDetails details) {
-    // TODO
+    _x.value += details.delta.dx;
+    _y.value += details.delta.dy;
   }
 
   void _onPanEnd(DragEndDetails details) {
-    // TODO
+    final spring = SpringDescription(
+      mass: _mass,
+      stiffness: _stiffness,
+      damping: _damping,
+    );
+    final velocity = details.velocity.pixelsPerSecond;
+
+    _x.animateWith(SpringSimulation(spring, _x.value, 0, velocity.dx));
+    _y.animateWith(SpringSimulation(spring, _y.value, 0, velocity.dy));
   }
 
   void _reset() {
-    setState(() => _offset = Offset.zero);
+    _x.value = 0;
+    _y.value = 0;
+  }
+
+  @override
+  void dispose() {
+    _x.dispose();
+    _y.dispose();
+    super.dispose();
   }
 
   @override
@@ -39,8 +58,12 @@ class _Task3PageState() extends State<Task3Page> {
       children: [
         Expanded(
           child: Center(
-            child: Transform.translate(
-              offset: _offset,
+            child: AnimatedBuilder(
+              animation: _offset,
+              builder: (context, child) => Transform.translate(
+                offset: Offset(_x.value, _y.value),
+                child: child,
+              ),
               child: GestureDetector(
                 onPanStart: _onPanStart,
                 onPanUpdate: _onPanUpdate,

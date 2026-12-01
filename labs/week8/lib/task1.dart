@@ -1,6 +1,9 @@
 import 'package:labs_week8/widgets/task_scaffold.dart';
 import 'package:material_ui/material_ui.dart';
 
+const _duration = Duration(milliseconds: 500);
+const _curve = Curves.easeInOutCubic;
+
 class const Task1Page({super.key}) extends StatefulWidget {
   @override
   State<Task1Page> createState() => _Task1PageState();
@@ -39,8 +42,9 @@ class const _ProfileCard({required final bool isExpanded})
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.of(context);
 
-    // TODO: Animate the size, color, and shape changes.
-    return Container(
+    return AnimatedContainer(
+      duration: _duration,
+      curve: _curve,
       width: isExpanded ? _expandedSize : 228,
       height: isExpanded ? _expandedSize : 96,
       padding: EdgeInsets.all(isExpanded ? _expandedPadding : 20),
@@ -76,14 +80,16 @@ class const _Header({required final bool isExpanded}) extends StatelessWidget {
     final colorScheme = ColorScheme.of(context);
     final textTheme = TextTheme.of(context);
 
-    // TODO: Animate the position of the header.
-    return Align(
+    return AnimatedAlign(
+      duration: _duration,
+      curve: _curve,
       alignment: isExpanded ? Alignment.center : Alignment.centerLeft,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // TODO: Animate the size, color, and shape of the avatar.
-          Container(
+          AnimatedContainer(
+            duration: _duration,
+            curve: _curve,
             width: isExpanded ? 72 : 56,
             height: isExpanded ? 72 : 56,
             decoration: ShapeDecoration(
@@ -126,9 +132,10 @@ class const _Header({required final bool isExpanded}) extends StatelessWidget {
 class const _Details({required final bool isExpanded}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // TODO: Fade the details in once the card is mostly expanded. Fade them
-    // out quickly when collapsing.
-    return Opacity(
+    return AnimatedOpacity(
+      // Fade in once the card is mostly expanded, fade out right away.
+      duration: isExpanded ? _duration : _duration ~/ 3,
+      curve: isExpanded ? const Interval(0.5, 1) : Curves.easeOut,
       opacity: isExpanded ? 1 : 0,
       child: const Column(
         children: [

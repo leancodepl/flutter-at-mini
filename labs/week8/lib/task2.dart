@@ -6,24 +6,33 @@ class const Task2Page({super.key}) extends StatefulWidget {
   State<Task2Page> createState() => _Task2PageState();
 }
 
-class _Task2PageState() extends State<Task2Page> {
-  // TODO: Implement the pulsing animation.
+class _Task2PageState()
+    extends State<Task2Page>
+    with SingleTickerProviderStateMixin {
+  late final _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1500),
+  );
 
-  double get _scale => 1; // TODO: Replace with the animated value.
-  double get _opacity => 1; // TODO: Replace with the animated value.
-  double get _progress => 0; // TODO: Replace with the animation progress.
-  AnimationStatus get _status => .dismissed; // TODO: Replace with the status.
+  late final _curved = CurvedAnimation(
+    parent: _controller,
+    curve: Curves.easeInOut,
+  );
 
-  void _play() {
-    // TODO
-  }
+  late final _scale = Tween<double>(begin: 0.8, end: 1.2).animate(_curved);
+  late final _opacity = Tween<double>(begin: 0.4, end: 1).animate(_curved);
 
-  void _pause() {
-    // TODO
-  }
+  void _play() => _controller.repeat(reverse: true);
 
-  void _reset() {
-    // TODO
+  void _pause() => _controller.stop();
+
+  void _reset() => _controller.reset();
+
+  @override
+  void dispose() {
+    _curved.dispose();
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
@@ -39,13 +48,18 @@ class _Task2PageState() extends State<Task2Page> {
         ActionButton(label: 'Pause', icon: Icons.pause, onPressed: _pause),
         ActionButton(label: 'Reset', icon: Icons.refresh, onPressed: _reset),
       ],
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _StatusIndicator(scale: _scale, opacity: _opacity),
-          const SizedBox(height: 48),
-          _Progress(value: _progress, status: _status),
-        ],
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _StatusIndicator(scale: _scale.value, opacity: _opacity.value),
+              const SizedBox(height: 48),
+              _Progress(value: _controller.value, status: _controller.status),
+            ],
+          );
+        },
       ),
     );
   }
