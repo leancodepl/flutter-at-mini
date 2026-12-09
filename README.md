@@ -55,7 +55,7 @@ Lectures take place on Tuesdays. If anything changes - it will be announced.
 | 9  | **01.12.2026** | [Testing](lectures/week9)                                  | Wiktor Zając     |
 | 10 | **08.12.2026** | [Forms](lectures/week10)                                   | Kamil Sztandur   |
 | 11 | **15.12.2026** | [Data Persistence](lectures/week11)                        | Piotr Rogulski   |
-| 12 | **22.12.2026** | Fullstack Development with .NET and Flutter                | Wiktor Zając     |
+| 12 | **22.12.2026** | Fullstack Development with .NET and Flutter (RECORDING-ONLY)              | Wiktor Zając     |
 | 13 | **12.01.2027** | [Communication with Native](lectures/week13)               | Wiktor Zając     |
 | 14 | **19.01.2027** | Flame                                                      | Kamil Sztandur   |
 | 15 | **26.01.2027** | Design Systems & Accessibility                             | Kamil Sztandur   |
