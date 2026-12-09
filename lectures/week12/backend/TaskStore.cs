@@ -3,9 +3,9 @@ public class TaskStore
     private readonly Lock _lock = new();
     private readonly List<TaskDto> _tasks =
     [
-        new(1, "Install the .NET 10 SDK", IsDone: true),
-        new(2, "Open Swagger UI", IsDone: false),
-        new(3, "Generate the Dart client", IsDone: false),
+        new(1, "Install the .NET 10 SDK", CompletedAt: DateTime.UtcNow),
+        new(2, "Open Swagger UI", CompletedAt: null),
+        new(3, "Generate the Dart client", CompletedAt: null),
     ];
 
     public IReadOnlyList<TaskDto> All()
@@ -28,7 +28,7 @@ public class TaskStore
     {
         lock (_lock)
         {
-            var task = new TaskDto(_tasks.Count + 1, title, IsDone: false);
+            var task = new TaskDto(_tasks.Count + 1, title, CompletedAt: null);
             _tasks.Add(task);
             return task;
         }
@@ -44,7 +44,7 @@ public class TaskStore
                 return null;
             }
 
-            var task = _tasks[index] with { IsDone = true };
+            var task = _tasks[index] with { CompletedAt = DateTime.UtcNow };
             _tasks[index] = task;
             return task;
         }

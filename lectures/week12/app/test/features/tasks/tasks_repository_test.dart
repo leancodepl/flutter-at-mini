@@ -21,11 +21,17 @@ void main() {
     return TasksRepository(api);
   }
 
+  // The responses are built from the generated models, so a contract change
+  // shows up in flutter analyze here too.
   test('getTasks maps the JSON list to tasks', () async {
     final repository = repositoryReturning(
       http.Response(
         jsonEncode([
-          {'id': 1, 'title': 'Open Swagger UI', 'isDone': true},
+          TaskDto(
+            id: 1,
+            title: 'Open Swagger UI',
+            completedAt: DateTime.utc(2026, 12, 14, 9, 41),
+          ),
         ]),
         200,
       ),
@@ -35,13 +41,19 @@ void main() {
 
     expect(sentRequest.method, 'GET');
     expect(sentRequest.url.path, '/tasks');
-    expect(tasks, [(id: 1, title: 'Open Swagger UI', isDone: true)]);
+    expect(tasks, [
+      (
+        id: 1,
+        title: 'Open Swagger UI',
+        completedAt: DateTime.utc(2026, 12, 14, 9, 41),
+      ),
+    ]);
   });
 
   test('addTask sends the title and returns the created task', () async {
     final repository = repositoryReturning(
       http.Response(
-        jsonEncode({'id': 4, 'title': 'Write tests', 'isDone': false}),
+        jsonEncode(const TaskDto(id: 4, title: 'Write tests')),
         201,
       ),
     );
@@ -50,8 +62,11 @@ void main() {
 
     expect(sentRequest.method, 'POST');
     expect(sentRequest.url.path, '/tasks');
-    expect(jsonDecode(sentRequest.body), {'title': 'Write tests'});
-    expect(task, (id: 4, title: 'Write tests', isDone: false));
+    expect(
+      jsonDecode(sentRequest.body),
+      const CreateTaskRequest(title: 'Write tests').toJson(),
+    );
+    expect(task, (id: 4, title: 'Write tests', completedAt: null));
   });
 
   test('completeTask throws when the task does not exist', () async {

@@ -41,8 +41,8 @@ flutter run --dart-define=API_URL=http://10.0.2.2:5080
 
 ## Change the API
 
-1. Change the backend, for example rename `IsDone` in `backend/Contracts.cs`
-   and in `backend/TaskStore.cs`.
+1. Change the backend, for example rename `Title` in `TaskDto` in
+   `backend/Contracts.cs`.
 2. Run `dotnet build` in `backend`. It writes the new OpenAPI document to
    `app/lib/api/tasks_api.json`. A build with no backend changes skips this;
    `dotnet build --no-incremental` writes the document anyway.

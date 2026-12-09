@@ -1,3 +1,3 @@
-public record TaskDto(int Id, string Title, bool IsDone);
+public record TaskDto(int Id, string Title, DateTime? CompletedAt);
 
 public record CreateTaskRequest(string Title);

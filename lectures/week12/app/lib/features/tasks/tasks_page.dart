@@ -81,6 +81,12 @@ class const _TaskList(final List<Task> _tasks) extends StatelessWidget {
           CheckboxListTile(
             controlAffinity: ListTileControlAffinity.leading,
             title: Text(task.title),
+            subtitle: switch (task.completedAt) {
+              final completedAt? => Text(
+                'Completed at ${TimeOfDay.fromDateTime(completedAt.toLocal()).format(context)}',
+              ),
+              null => null,
+            },
             value: task.isDone,
             // The API can complete a task but not reopen it.
             onChanged: task.isDone

@@ -50,7 +50,7 @@ extension $CreateTaskRequestExtension on CreateTaskRequest {
 
 @JsonSerializable(explicitToJson: true)
 class TaskDto {
-  const TaskDto({required this.id, required this.title, required this.isDone});
+  const TaskDto({required this.id, required this.title, this.completedAt});
 
   factory TaskDto.fromJson(Map<String, dynamic> json) =>
       _$TaskDtoFromJson(json);
@@ -62,8 +62,8 @@ class TaskDto {
   final int id;
   @JsonKey(name: 'title')
   final String title;
-  @JsonKey(name: 'isDone')
-  final bool isDone;
+  @JsonKey(name: 'completedAt')
+  final DateTime? completedAt;
   static const fromJsonFactory = _$TaskDtoFromJson;
 
   @override
@@ -74,8 +74,11 @@ class TaskDto {
                 const DeepCollectionEquality().equals(other.id, id)) &&
             (identical(other.title, title) ||
                 const DeepCollectionEquality().equals(other.title, title)) &&
-            (identical(other.isDone, isDone) ||
-                const DeepCollectionEquality().equals(other.isDone, isDone)));
+            (identical(other.completedAt, completedAt) ||
+                const DeepCollectionEquality().equals(
+                  other.completedAt,
+                  completedAt,
+                )));
   }
 
   @override
@@ -85,28 +88,28 @@ class TaskDto {
   int get hashCode =>
       const DeepCollectionEquality().hash(id) ^
       const DeepCollectionEquality().hash(title) ^
-      const DeepCollectionEquality().hash(isDone) ^
+      const DeepCollectionEquality().hash(completedAt) ^
       runtimeType.hashCode;
 }
 
 extension $TaskDtoExtension on TaskDto {
-  TaskDto copyWith({int? id, String? title, bool? isDone}) {
+  TaskDto copyWith({int? id, String? title, DateTime? completedAt}) {
     return TaskDto(
       id: id ?? this.id,
       title: title ?? this.title,
-      isDone: isDone ?? this.isDone,
+      completedAt: completedAt ?? this.completedAt,
     );
   }
 
   TaskDto copyWithWrapped({
     Wrapped<int>? id,
     Wrapped<String>? title,
-    Wrapped<bool>? isDone,
+    Wrapped<DateTime?>? completedAt,
   }) {
     return TaskDto(
       id: (id != null ? id.value : this.id),
       title: (title != null ? title.value : this.title),
-      isDone: (isDone != null ? isDone.value : this.isDone),
+      completedAt: (completedAt != null ? completedAt.value : this.completedAt),
     );
   }
 }

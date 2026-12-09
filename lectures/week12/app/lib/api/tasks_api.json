@@ -142,7 +142,7 @@
         "required": [
           "id",
           "title",
-          "isDone"
+          "completedAt"
         ],
         "type": "object",
         "properties": {
@@ -153,8 +153,12 @@
           "title": {
             "type": "string"
           },
-          "isDone": {
-            "type": "boolean"
+          "completedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
           }
         }
       }

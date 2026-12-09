@@ -15,8 +15,12 @@ void main() {
     repository = MockTasksRepository();
   });
 
-  const todo = (id: 1, title: 'Open Swagger UI', isDone: false);
-  const done = (id: 1, title: 'Open Swagger UI', isDone: true);
+  const todo = (id: 1, title: 'Open Swagger UI', completedAt: null);
+  final done = (
+    id: 1,
+    title: 'Open Swagger UI',
+    completedAt: DateTime.utc(2026, 12, 14, 9, 41),
+  );
 
   blocTest<TasksCubit, TasksState>(
     'load shows the tasks from the repository',

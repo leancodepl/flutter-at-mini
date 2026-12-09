@@ -22,4 +22,5 @@ class TasksRepository(final TasksApi _api) {
 
 // The only code that reads TaskDto's fields. When the backend renames one,
 // the compiler points here and the UI stays untouched.
-Task _toTask(TaskDto dto) => (id: dto.id, title: dto.title, isDone: dto.isDone);
+Task _toTask(TaskDto dto) =>
+    (id: dto.id, title: dto.title, completedAt: dto.completedAt);

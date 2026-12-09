@@ -15,11 +15,13 @@ Map<String, dynamic> _$CreateTaskRequestToJson(CreateTaskRequest instance) =>
 TaskDto _$TaskDtoFromJson(Map<String, dynamic> json) => TaskDto(
   id: (json['id'] as num).toInt(),
   title: json['title'] as String,
-  isDone: json['isDone'] as bool,
+  completedAt: json['completedAt'] == null
+      ? null
+      : DateTime.parse(json['completedAt'] as String),
 );
 
 Map<String, dynamic> _$TaskDtoToJson(TaskDto instance) => <String, dynamic>{
   'id': instance.id,
   'title': instance.title,
-  'isDone': instance.isDone,
+  'completedAt': instance.completedAt?.toIso8601String(),
 };
