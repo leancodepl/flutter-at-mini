@@ -1,0 +1,32 @@
+name: tasks_app
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: 3.13.5
+  flutter: 3.47.6
+
+resolution: workspace
+
+dependencies:
+  chopper: ^8.7.1
+  # The generated client imports collection and http.
+  collection: ^1.19.1
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.1
+  http: ^1.6.0
+  json_annotation: ^4.12.0
+
+dev_dependencies:
+  bloc_test: ^10.0.0
+  build_runner: ^2.16.1
+  chopper_generator: ^8.7.1
+  flutter_test:
+    sdk: flutter
+  json_serializable: ^6.15.2
+  mocktail: ^1.0.5
+  swagger_dart_code_generator: ^4.1.2
+
+flutter:
+  uses-material-design: true

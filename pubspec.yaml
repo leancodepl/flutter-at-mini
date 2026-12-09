@@ -9,6 +9,7 @@ workspace:
   - lectures/*
   - lectures/week1/flutter
   - lectures/week3/examples
+  - lectures/week12/app
 
 dev_dependencies:
   leancode_lint: ^27.0.0

@@ -6,6 +6,7 @@ plugins:
 analyzer:
   exclude:
     - '**.g.dart'
+    - '**.swagger.dart'
     - '**/build/**'
     - build/**
     - android/**
