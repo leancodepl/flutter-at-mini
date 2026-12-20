@@ -1,0 +1,11 @@
+# leancode_lint: the rules and the analyzer plugin are set up in the
+# analysis_options.yaml at the root of the repository. In a pub workspace,
+# analyzer plugins can only be enabled there.
+include: ../../../analysis_options.yaml
+
+analyzer:
+  exclude:
+    - lib/api/generated/**
+    - build/**
+    - android/**
+    - ios/**
