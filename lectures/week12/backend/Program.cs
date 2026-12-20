@@ -3,15 +3,16 @@ using Microsoft.AspNetCore.Http.HttpResults;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
+
 // Make the server enforce the contract its OpenAPI document describes. By default ASP.NET Core
-// also accepts numbers sent as strings (the document would then say "integer or string") and
-// lets required fields be missing or null.
+// also accepts numbers sent as strings and lets required fields be missing or null.
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
     options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict;
     options.SerializerOptions.RespectNullableAnnotations = true;
     options.SerializerOptions.RespectRequiredConstructorParameters = true;
 });
+
 builder.Services.AddSingleton<TaskStore>();
 
 var app = builder.Build();

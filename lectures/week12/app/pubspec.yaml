@@ -25,6 +25,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   json_serializable: ^6.15.2
+  leancode_lint: ^27.0.0
   mocktail: ^1.0.5
   swagger_dart_code_generator: ^4.1.2
 

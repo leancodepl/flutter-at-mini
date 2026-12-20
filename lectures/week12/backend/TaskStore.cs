@@ -44,8 +44,13 @@ public class TaskStore
                 return null;
             }
 
-            var task = _tasks[index] with { CompletedAt = DateTime.UtcNow };
-            _tasks[index] = task;
+            var task = _tasks[index];
+            if (task.CompletedAt is null)
+            {
+                task = task with { CompletedAt = DateTime.UtcNow };
+                _tasks[index] = task;
+            }
+
             return task;
         }
     }
